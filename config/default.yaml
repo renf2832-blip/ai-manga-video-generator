@@ -1,0 +1,87 @@
+# AI Manga Video Generator - Default Configuration
+
+# ==================== LLM Configuration ====================
+llm:
+  provider: ollama
+  model: llama2
+  base_url: http://localhost:11434
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 2048
+  timeout: 300
+
+# ==================== Image Generation ====================
+image_gen:
+  provider: stable_diffusion_webui
+  url: http://localhost:7860
+  steps: 30
+  guidance_scale: 7.5
+  sampler: "DPM++ 2M Karras"
+  scheduler: "karras"
+  negative_prompt: "low quality, blurry, distorted, bad anatomy"
+  seed: -1
+  batch_size: 1
+
+# ==================== Image Parameters ====================
+image:
+  width: 768
+  height: 768
+  aspect_ratio: "1:1"
+  format: "png"
+  quality: 95
+
+# ==================== Voice Generation ====================
+voice:
+  provider: edge_tts
+  language: zh-CN
+  voice_name: zh-CN-XiaoxiaoNeural
+  rate: 1.0
+  pitch: 1.0
+  output_format: "audio-16khz-32kbitrate-mono-mp3"
+  timeout: 60
+
+# ==================== Video Composition ====================
+video:
+  fps: 24
+  resolution: "1080p"
+  codec: "libx264"
+  preset: "slow"
+  bitrate: "8000k"
+  audio_bitrate: "192k"
+  transition: "fade"
+  transition_duration: 0.5
+  enable_effects: true
+  effects_intensity: 0.5
+
+# ==================== Output ====================
+output:
+  directory: "./output"
+  filename_format: "manga_{timestamp}.mp4"
+  cleanup_temp: true
+  save_logs: true
+  log_directory: "./logs"
+
+# ==================== Processing ====================
+processing:
+  workers: 1
+  use_cache: true
+  cache_directory: "./cache"
+  gpu_memory_fraction: 0.9
+  use_fp16: false
+  max_batch_size: 5
+
+# ==================== Story/Script ====================
+story:
+  min_scenes: 3
+  max_scenes: 10
+  scene_duration: 8
+  narration_style: "mixed"
+  include_transitions: true
+
+# ==================== Advanced ====================
+advanced:
+  debug: false
+  keep_intermediate: false
+  seed: null
+  max_retries: 3
+  retry_delay: 5

@@ -1,0 +1,43 @@
+# AI Manga Video Generator - Python Dependencies
+
+# Core
+python-dotenv==1.0.0
+pyyaml==6.0
+
+# LLM & NLP
+requests==2.31.0
+langchain==0.1.0
+
+# Image Processing
+Pillow==10.1.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+
+# Video Processing
+movie-py==1.0.3
+FFmpeg-python==0.2.1
+
+# Audio Processing
+pydub==0.25.1
+
+# Text to Speech
+edge-tts==6.1.1
+
+# Stable Diffusion
+diffusers==0.21.4
+transformers==4.33.0
+torch==2.0.1
+torchvision==0.15.2
+
+# API & Web
+flask==3.0.0
+flask-cors==4.0.0
+
+# Utilities
+tqdm==4.66.1
+loguru==0.7.2
+click==8.1.7
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
